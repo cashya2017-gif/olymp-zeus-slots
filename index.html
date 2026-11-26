@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olymp Zeus Slots</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;color:#ffe7a0;
+ font-family:Arial,sans-serif;text-align:center;
+ background:radial-gradient(circle at top,#493078,#100b20 75%);
+ padding:22px 14px
+}
+h1{color:#ffd76b;text-shadow:0 0 18px #ffae00;font-size:30px}
+.sub{color:#cbb9ef}
+.panel{
+ max-width:440px;margin:20px auto;padding:20px;
+ border:2px solid #c89538;border-radius:22px;
+ background:linear-gradient(145deg,#241638,#120d20);
+ box-shadow:0 0 28px #a46b2b55
+}
+.balance{font-size:21px;margin:12px}
+.reels{display:flex;gap:9px;justify-content:center;margin:25px 0}
+.reel{
+ width:30%;height:100px;border:2px solid #e8b94d;
+ border-radius:14px;background:linear-gradient(#fff0bd,#d7a64b);
+ color:#26152c;font-size:48px;display:grid;place-items:center;
+ overflow:hidden;box-shadow:inset 0 0 12px #9a5c15
+}
+.reel.spinning{animation:shake .12s infinite}
+@keyframes shake{
+ 0%{transform:translateY(-3px)}
+ 50%{transform:translateY(3px)}
+ 100%{transform:translateY(-3px)}
+}
+button{
+ border:0;border-radius:14px;padding:15px 25px;
+ font-size:18px;font-weight:bold;cursor:pointer
+}
+#spin{background:linear-gradient(#ffe18a,#d18b20);color:#28152a;width:100%}
+button:disabled{opacity:.5}
+.controls{display:flex;gap:12px;align-items:center;justify-content:center;margin:16px}
+.controls button{background:#493078;color:#ffe7a0;padding:10px 17px}
+#message{min-height:28px;color:#ffe18a;font-size:18px;margin:14px}
+.note{font-size:12px;color:#b8a8ce}
+</style>
+</head>
+<body>
+<h1>⚡ OLYMP ZEUS ⚡</h1>
+<div class="sub">Храм удачи • Демо-игра</div>
+
+<div class="panel">
+ <div class="balance">💰 Баланс: <span id="balance">1000</span></div>
+ <div class="sub">Виртуальные кредиты</div>
+
+ <div class="reels">
+  <div class="reel" id="r0">⚡</div>
+  <div class="reel" id="r1">🏛️</div>
+  <div class="reel" id="r2">💎</div>
+ </div>
+
+ <div class="controls">
+  <button id="minus">−</button>
+  <span>Ставка: <b id="bet">50</b></span>
+  <button id="plus">+</button>
+ </div>
+
+ <button id="spin">⚡ КРУТИТЬ ⚡</button>
+ <div id="message">Пусть Зевс принесёт удачу!</div>
+</div>
+
+<div class="note">Только виртуальные кредиты. Без денежных ставок.</div>
+
+<script>
+const tg = window.Telegram?.WebApp;
+if(tg){tg.ready();tg.expand();}
+
+const symbols=["⚡","🏛️","💎","👑","🔱","🍇"];
+let balance=1000;
+let bet=50;
+let busy=false;
+
+const balanceEl=document.getElementById("balance");
+const betEl=document.getElementById("bet");
+const spinBtn=document.getElementById("spin");
+const message=document.getElementById("message");
+const reels=[0,1,2].map(i=>document.getElementById("r"+i));
+
+function update(){
+ balanceEl.textContent=balance;
+ betEl.textContent=bet;
+}
+document.getElementById("minus").onclick=()=>{
+ if(!busy) {bet=Math.max(10,bet-10);update();}
+};
+document.getElementById("plus").onclick=()=>{
+ if(!busy) {bet=Math.min(500,bet+10);update();}
+};
+
+function wait(ms){return new Promise(resolve=>setTimeout(resolve,ms));}
+
+spinBtn.onclick=async()=>{
+ if(busy)return;
+ if(balance<bet){message.textContent="Недостаточно кредитов!";return;}
+
+ busy=true;
+ spinBtn.disabled=true;
+ balance-=bet;
+ update();
+ message.textContent="Барабаны вращаются...";
+
+ const result=reels.map(()=>symbols[Math.floor(Math.random()*symbols.length)]);
+
+ for(let i=0;i<3;i++){
+  reels[i].classList.add("spinning");
+  const interval=setInterval(()=>{
+   reels[i].textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  },75);
+  await wait(1100+i*650);
+  clearInterval(interval);
+  reels[i].textContent=result[i];
+  reels[i].classList.remove("spinning");
+  if(tg)tg.HapticFeedback?.impactOccurred("medium");
+ }
+
+ let win=0;
+ if(result[0]===result[1]&&result[1]===result[2])win=bet*10;
+ else if(result[0]===result[1]||result[1]===result[2]||result[0]===result[2])win=bet*2;
+
+ if(win){
+  balance+=win;
+  message.textContent="✨ ПОБЕДА! Выигрыш: "+win+" ✨";
+  if(tg)tg.HapticFeedback?.notificationOccurred("success");
+ }else{
+  message.textContent="В этот раз мимо. Попробуй ещё!";
+ }
+ update();
+ busy=false;
+ spinBtn.disabled=false;
+};
+update();
+</script>
+</body>
+</html>
