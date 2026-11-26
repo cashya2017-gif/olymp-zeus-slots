@@ -1,145 +1,212 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Olymp Zeus Slots</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;min-height:100vh;color:#ffe7a0;
- font-family:Arial,sans-serif;text-align:center;
- background:radial-gradient(circle at top,#493078,#100b20 75%);
- padding:22px 14px
+  margin:0;padding:12px;color:#ffe7a0;text-align:center;
+  font-family:Georgia,serif;
+  background:radial-gradient(ellipse at top,#174c83,#07152d 65%,#030914);
 }
-h1{color:#ffd76b;text-shadow:0 0 18px #ffae00;font-size:30px}
-.sub{color:#cbb9ef}
-.panel{
- max-width:440px;margin:20px auto;padding:20px;
- border:2px solid #c89538;border-radius:22px;
- background:linear-gradient(145deg,#241638,#120d20);
- box-shadow:0 0 28px #a46b2b55
-}
-.balance{font-size:21px;margin:12px}
-.reels{display:flex;gap:9px;justify-content:center;margin:25px 0}
-.reel{
- width:30%;height:100px;border:2px solid #e8b94d;
- border-radius:14px;background:linear-gradient(#fff0bd,#d7a64b);
- color:#26152c;font-size:48px;display:grid;place-items:center;
- overflow:hidden;box-shadow:inset 0 0 12px #9a5c15
-}
-.reel.spinning{animation:shake .12s infinite}
-@keyframes shake{
- 0%{transform:translateY(-3px)}
- 50%{transform:translateY(3px)}
- 100%{transform:translateY(-3px)}
-}
-button{
- border:0;border-radius:14px;padding:15px 25px;
- font-size:18px;font-weight:bold;cursor:pointer
-}
-#spin{background:linear-gradient(#ffe18a,#d18b20);color:#28152a;width:100%}
+.game{max-width:620px;margin:auto;border:4px solid #d99b32;
+  border-radius:20px;padding:12px;background:linear-gradient(#142d50,#07152b);
+  box-shadow:0 0 25px #d99b32}
+h1{font-size:clamp(30px,8vw,48px);margin:5px;color:#ffd66b;
+  text-shadow:2px 3px 4px #6d3000}
+.subtitle{color:#fff0bd;margin-bottom:12px}
+.info{display:flex;justify-content:space-around;gap:8px;flex-wrap:wrap}
+.panel{background:#101b32;border:2px solid #c58b2b;border-radius:12px;
+  padding:9px;min-width:105px;margin:4px}
+.panel b{display:block;color:#ffdc76;font-size:19px;margin-top:5px}
+.reels{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;
+  margin:14px 0;padding:7px;background:#a66a1d;border-radius:12px}
+.reel{display:grid;grid-template-rows:repeat(3,1fr);gap:5px}
+.symbol{height:clamp(65px,18vw,100px);display:flex;align-items:center;
+  justify-content:center;background:linear-gradient(145deg,#173b68,#07152c);
+  border:2px solid #e6b64e;border-radius:8px;
+  font-size:clamp(27px,8vw,43px);text-shadow:0 2px 5px #000}
+.symbol.win{background:linear-gradient(#fff0a0,#c87912);
+  box-shadow:0 0 15px #ffe36b}
+.controls{display:flex;justify-content:center;align-items:center;
+  flex-wrap:wrap;gap:8px;margin:12px 0}
+button{border:2px solid #ffd36b;border-radius:12px;padding:12px 15px;
+  background:linear-gradient(#f4c34d,#9d5209);color:#251300;
+  font-size:17px;font-weight:bold;cursor:pointer}
 button:disabled{opacity:.5}
-.controls{display:flex;gap:12px;align-items:center;justify-content:center;margin:16px}
-.controls button{background:#493078;color:#ffe7a0;padding:10px 17px}
-#message{min-height:28px;color:#ffe18a;font-size:18px;margin:14px}
-.note{font-size:12px;color:#b8a8ce}
+#spin{font-size:23px;padding:17px 25px;background:linear-gradient(#7cff45,#168b19)}
+#message{min-height:44px;font-size:18px;color:#ffe58a;padding:8px}
+.small{font-size:12px;color:#d4c39d}
 </style>
 </head>
 <body>
-<h1>⚡ OLYMP ZEUS ⚡</h1>
-<div class="sub">Храм удачи • Демо-игра</div>
+<div class="game">
+  <h1>⚡ OLYMP ZEUS ⚡</h1>
+  <div class="subtitle">ЗОЛОТОЙ ОЛИМП · 50 ЛИНИЙ</div>
 
-<div class="panel">
- <div class="balance">💰 Баланс: <span id="balance">1000</span></div>
- <div class="sub">Виртуальные кредиты</div>
+  <div class="info">
+    <div class="panel">БАЛАНС<b id="balance">1000</b></div>
+    <div class="panel">СТАВКА<b id="bet">10</b></div>
+    <div class="panel">ЛИНИИ<b>50</b></div>
+  </div>
 
- <div class="reels">
-  <div class="reel" id="r0">⚡</div>
-  <div class="reel" id="r1">🏛️</div>
-  <div class="reel" id="r2">💎</div>
- </div>
+  <div class="reels" id="reels"></div>
 
- <div class="controls">
-  <button id="minus">−</button>
-  <span>Ставка: <b id="bet">50</b></span>
-  <button id="plus">+</button>
- </div>
+  <div class="controls">
+    <button id="minus">−</button>
+    <button id="plus">+</button>
+    <button id="spin">⚡ КРУТИТЬ</button>
+  </div>
 
- <button id="spin">⚡ КРУТИТЬ ⚡</button>
- <div id="message">Пусть Зевс принесёт удачу!</div>
+  <div class="controls">
+    <button id="auto">АВТОИГРА</button>
+    <button id="bonus">БОНУС: <span id="free">0</span></button>
+  </div>
+
+  <div id="message">Пусть Зевс принесёт удачу!</div>
+  <div class="small">Игра использует только виртуальные кредиты. Без денежных ставок.</div>
 </div>
 
-<div class="note">Только виртуальные кредиты. Без денежных ставок.</div>
-
 <script>
-const tg = window.Telegram?.WebApp;
-if(tg){tg.ready();tg.expand();}
+const symbols = [
+  {icon:"⚡",name:"Молния",pay:8},
+  {icon:"👑",name:"Корона",pay:7},
+  {icon:"💎",name:"Алмаз",pay:6},
+  {icon:"🏛️",name:"Храм",pay:5},
+  {icon:"🔱",name:"Трезубец",pay:4},
+  {icon:"🛡️",name:"Шлем",pay:3},
+  {icon:"🍇",name:"Виноград",pay:2},
+  {icon:"🃏",name:"WILD",pay:0},
+  {icon:"⭐",name:"SCATTER",pay:0}
+];
 
-const symbols=["⚡","🏛️","💎","👑","🔱","🍇"];
-let balance=1000;
-let bet=50;
-let busy=false;
-
-const balanceEl=document.getElementById("balance");
-const betEl=document.getElementById("bet");
-const spinBtn=document.getElementById("spin");
-const message=document.getElementById("message");
-const reels=[0,1,2].map(i=>document.getElementById("r"+i));
+let balance=1000, bet=10, freeSpins=0, busy=false, auto=false;
+let board=[];
+const $=id=>document.getElementById(id);
 
 function update(){
- balanceEl.textContent=balance;
- betEl.textContent=bet;
+  $("balance").textContent=balance;
+  $("bet").textContent=bet;
+  $("free").textContent=freeSpins;
 }
-document.getElementById("minus").onclick=()=>{
- if(!busy) {bet=Math.max(10,bet-10);update();}
+
+function makeBoard(){
+  board=Array.from({length:5},()=>Array.from({length:3},()=>{
+    return Math.floor(Math.random()*symbols.length);
+  }));
+  draw();
+}
+
+function draw(winners=[]){
+  const root=$("reels");
+  root.innerHTML="";
+  for(let r=0;r<3;r++){
+    const reel=document.createElement("div");
+    reel.className="reel";
+    for(let c=0;c<5;c++){
+      const cell=document.createElement("div");
+      cell.className="symbol"+(winners.some(p=>p.includes(r*5+c))?" win":"");
+      cell.textContent=symbols[board[c][r]].icon;
+      reel.appendChild(cell);
+    }
+    root.appendChild(reel);
+  }
+}
+
+// Создаём 50 разных линий через комбинации трёх рядов.
+const paylines=Array.from({length:50},(_,n)=>{
+  let x=n;
+  const line=[];
+  for(let c=0;c<5;c++){
+    line.push(x%3);
+    x=Math.floor(x/3);
+  }
+  return line;
+});
+
+function calculateWins(){
+  let total=0, winners=[];
+  for(const line of paylines){
+    const first=board[0][line[0]];
+    let target=first===7?-1:first;
+    let count=0, cells=[];
+    for(let c=0;c<5;c++){
+      const s=board[c][line[c]];
+      if(s===8)break;
+      if(target===-1 && s!==7)target=s;
+      if(s===7 || s===target){
+        count++;
+        cells.push(line[c]*5+c);
+      }else break;
+    }
+    if(count>=3 && target>=0){
+      total+=bet*symbols[target].pay*(count===3?1:count===4?2:5);
+      winners.push(cells);
+    }
+  }
+  return {total,winners};
+}
+
+function spin(){
+  if(busy)return;
+  if(freeSpins===0 && balance<bet){
+    $("message").textContent="Недостаточно виртуальных кредитов!";
+    return;
+  }
+  busy=true;
+  $("spin").disabled=true;
+  if(freeSpins>0)freeSpins--;
+  else balance-=bet;
+  update();
+  $("message").textContent="Барабаны вращаются...";
+  makeBoard();
+
+  setTimeout(()=>{
+    let scatters=board.flat().filter(s=>s===8).length;
+    const result=calculateWins();
+    if(result.total>0){
+      balance+=result.total;
+      $("message").textContent="✨ Выигрыш: "+result.total+" кредитов!";
+      const cells=result.winners.flat();
+      draw(cells);
+    }else{
+      $("message").textContent="Попробуй ещё раз! Зевс ждёт тебя.";
+    }
+
+    if(scatters>=3){
+      freeSpins+=10;
+      $("message").textContent+=" ⭐ БОНУС! +10 бесплатных вращений!";
+    }
+    update();
+    busy=false;
+    $("spin").disabled=false;
+    if(auto && (freeSpins>0 || balance>=bet)){
+      setTimeout(spin,900);
+    }else{
+      auto=false;
+      $("auto").textContent="АВТОИГРА";
+    }
+  },900);
+}
+
+$("spin").onclick=spin;
+$("minus").onclick=()=>{if(!busy)bet=Math.max(1,bet-5);update()};
+$("plus").onclick=()=>{if(!busy)bet=Math.min(100,bet+5);update()};
+$("auto").onclick=()=>{
+  auto=!auto;
+  $("auto").textContent=auto?"ОСТАНОВИТЬ":"АВТОИГРА";
+  if(auto&&!busy)spin();
 };
-document.getElementById("plus").onclick=()=>{
- if(!busy) {bet=Math.min(500,bet+10);update();}
+$("bonus").onclick=()=>{
+  $("message").textContent=freeSpins>0?
+    "У тебя "+freeSpins+" бесплатных вращений! Нажми КРУТИТЬ.":
+    "Бонус активируется при выпадении 3 или более SCATTER.";
 };
 
-function wait(ms){return new Promise(resolve=>setTimeout(resolve,ms));}
-
-spinBtn.onclick=async()=>{
- if(busy)return;
- if(balance<bet){message.textContent="Недостаточно кредитов!";return;}
-
- busy=true;
- spinBtn.disabled=true;
- balance-=bet;
- update();
- message.textContent="Барабаны вращаются...";
-
- const result=reels.map(()=>symbols[Math.floor(Math.random()*symbols.length)]);
-
- for(let i=0;i<3;i++){
-  reels[i].classList.add("spinning");
-  const interval=setInterval(()=>{
-   reels[i].textContent=symbols[Math.floor(Math.random()*symbols.length)];
-  },75);
-  await wait(1100+i*650);
-  clearInterval(interval);
-  reels[i].textContent=result[i];
-  reels[i].classList.remove("spinning");
-  if(tg)tg.HapticFeedback?.impactOccurred("medium");
- }
-
- let win=0;
- if(result[0]===result[1]&&result[1]===result[2])win=bet*10;
- else if(result[0]===result[1]||result[1]===result[2]||result[0]===result[2])win=bet*2;
-
- if(win){
-  balance+=win;
-  message.textContent="✨ ПОБЕДА! Выигрыш: "+win+" ✨";
-  if(tg)tg.HapticFeedback?.notificationOccurred("success");
- }else{
-  message.textContent="В этот раз мимо. Попробуй ещё!";
- }
- update();
- busy=false;
- spinBtn.disabled=false;
-};
+makeBoard();
 update();
 </script>
 </body>
