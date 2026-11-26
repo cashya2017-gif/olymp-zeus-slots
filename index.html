@@ -268,7 +268,7 @@ function spin(){
           const scatters=board.flat().filter(s=>s===8).length;
           const result=calculateWins();
 
-          if(result.total>0){
+          
             balance+=result.total;
             $("message").textContent="✨ ЗЕВС ДАРУЕТ ВЫИГРЫШ: "+result.total+"!";
             draw(result.winners.flat());
@@ -281,12 +281,7 @@ function spin(){
             $("message").textContent+=" ⭐ БОНУС! +10 бесплатных вращений!";
           }
 
-          update();
-          busy=false;
-          $("spin").disabled=false;
-
-          if(auto && (freeSpins>0 || balance>=bet)){
-            setTimeout(spin,900);
+      (spin,900);
           }else{
             auto=false;
             $("auto").textContent="АВТОИГРА";
