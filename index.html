@@ -155,21 +155,32 @@ function makeBoard(){
   draw();
 }
 
+
 function draw(winners=[]){
   const root=$("reels");
   root.innerHTML="";
-  for(let r=0;r<3;r++){
+
+  // Теперь создаём именно 5 вертикальных барабанов
+  for(let c=0;c<5;c++){
     const reel=document.createElement("div");
     reel.className="reel";
-    for(let c=0;c<5;c++){
+
+    // В каждом барабане ровно 3 символа
+    for(let r=0;r<3;r++){
       const cell=document.createElement("div");
-      cell.className="symbol"+(winners.some(p=>p.includes(r*5+c))?" win":"");
+
+      const position=r*5+c;
+      cell.className="symbol"+
+        (winners.includes(position)?" win":"");
+
       cell.textContent=symbols[board[c][r]].icon;
       reel.appendChild(cell);
     }
+
     root.appendChild(reel);
   }
 }
+
 
 // Создаём 50 разных линий через комбинации трёх рядов.
 const paylines=Array.from({length:50},(_,n)=>{
