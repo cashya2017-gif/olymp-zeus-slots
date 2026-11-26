@@ -205,19 +205,87 @@ function calculateWins(){
   return {total,winners};
 }
 
+
 function spin(){
   if(busy)return;
+
   if(freeSpins===0 && balance<bet){
     $("message").textContent="Недостаточно виртуальных кредитов!";
     return;
   }
+
   busy=true;
   $("spin").disabled=true;
-  if(freeSpins>0)freeSpins--;
+
+  if(freeSpins>0) freeSpins--;
   else balance-=bet;
+
   update();
-  $("message").textContent="Барабаны вращаются...";
+  $("message").textContent="⚡ ЗЕВС ЗАПУСКАЕТ БАРАБАНЫ!";
+  
   makeBoard();
+  document.body.classList.add("spinning");
+
+  const reels=document.querySelectorAll(".reel");
+  reels.forEach(reel=>reel.classList.add("spinning"));
+
+  // Быстрая смена символов во время вращения
+  const animation=setInterval(()=>{
+    document.querySelectorAll(".reel .symbol").forEach(cell=>{
+      cell.textContent=symbols[Math.floor(Math.random()*symbols.length)].icon;
+    });
+  },80);
+
+  // Останавливаем барабаны по одному
+  setTimeout(()=>{
+    clearInterval(animation);
+
+    reels.forEach((reel,col)=>{
+      setTimeout(()=>{
+        const cells=reel.querySelectorAll(".symbol");
+
+        for(let r=0;r<3;r++){
+          cells[r].textContent=symbols[board[col][r]].icon;
+        }
+
+        reel.classList.remove("spinning");
+
+        // После остановки последнего барабана считаем результат
+        if(col===4){
+          document.body.classList.remove("spinning");
+
+          const scatters=board.flat().filter(s=>s===8).length;
+          const result=calculateWins();
+
+          if(result.total>0){
+            balance+=result.total;
+            $("message").textContent="✨ ЗЕВС ДАРУЕТ ВЫИГРЫШ: "+result.total+"!";
+            draw(result.winners.flat());
+          }else{
+            $("message").textContent="Попробуй ещё раз! Зевс ждёт тебя.";
+          }
+
+          if(scatters>=3){
+            freeSpins+=10;
+            $("message").textContent+=" ⭐ БОНУС! +10 бесплатных вращений!";
+          }
+
+          update();
+          busy=false;
+          $("spin").disabled=false;
+
+          if(auto && (freeSpins>0 || balance>=bet)){
+            setTimeout(spin,900);
+          }else{
+            auto=false;
+            $("auto").textContent="АВТОИГРА";
+          }
+        }
+      },col*250);
+    });
+  },1100);
+}
+
 
   setTimeout(()=>{
     let scatters=board.flat().filter(s=>s===8).length;
