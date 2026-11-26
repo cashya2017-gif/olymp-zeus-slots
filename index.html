@@ -298,10 +298,8 @@ function spin(){
 }
 
 
-  setTimeout(()=>{
-    let scatters=board.flat().filter(s=>s===8).length;
-    const result=calculateWins();
-    if(result.total>0){
+  
+  if(result.total>0){
       balance+=result.total;
       $("message").textContent="✨ Выигрыш: "+result.total+" кредитов!";
       const cells=result.winners.flat();
