@@ -1,111 +1,178 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Olymp Zeus Slots</title>
+
 <style>
-  
-/* Вращение барабанов */
-.reel {
-  overflow: hidden;
-  position: relative;
+* {
+  box-sizing: border-box;
 }
 
-.reel.spinning .symbol {
-  animation: reelRoll 0.12s linear infinite;
-  filter: blur(2px);
-  box-shadow: 0 0 12px #36baff;
+body {
+  margin: 0;
+  padding: 12px;
+  color: #ffe7a0;
+  text-align: center;
+  font-family: Georgia, serif;
+  background: radial-gradient(
+    ellipse at top,
+    #174c83,
+    #07152d 65%,
+    #030914
+  );
 }
 
-@keyframes reelRoll {
-  0% { transform: translateY(-12px); }
-  50% { transform: translateY(12px); }
-  100% { transform: translateY(-12px); }
-}
-
-/* Молнии Зевса */
 .game {
-  position: relative;
-  overflow: hidden;
+  max-width: 620px;
+  margin: auto;
+  border: 4px solid #d99b32;
+  border-radius: 20px;
+  padding: 12px;
+  background: linear-gradient(#142d50, #07152b);
+  box-shadow: 0 0 25px #d99b32;
 }
 
-body.spinning .game {
-  box-shadow: 0 0 25px #36baff, 0 0 55px #e6b64e;
+h1 {
+  font-size: clamp(30px, 8vw, 48px);
+  margin: 5px;
+  color: #ffd66b;
+  text-shadow: 2px 3px 4px #6d3000;
 }
 
-body.spinning .game::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: #8ceaff;
-  opacity: 0;
-  clip-path: polygon(65% 0, 53% 35%, 68% 35%, 38% 100%, 48% 53%, 34% 53%);
-  animation: zeusLightning 0.35s steps(2, end) infinite;
+.subtitle {
+  color: #fff0bd;
+  margin-bottom: 12px;
 }
 
-@keyframes zeusLightning {
-  0%, 45%, 100% { opacity: 0; }
-  50%, 55% { opacity: 0.75; }
+.info {
+  display: flex;
+  justify-content: space-around;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
-/* Вспышка при выигрыше */
+.panel {
+  background: #101b32;
+  border: 2px solid #c58b2b;
+  border-radius: 12px;
+  padding: 9px;
+  min-width: 105px;
+  margin: 4px;
+}
+
+.panel b {
+  display: block;
+  color: #ffdc76;
+  font-size: 19px;
+  margin-top: 5px;
+}
+
+.reels {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+  margin: 14px 0;
+  padding: 7px;
+  background: #a66a1d;
+  border-radius: 12px;
+}
+
+.reel {
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 5px;
+}
+
+.symbol {
+  height: clamp(65px, 18vw, 100px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #173b68, #07152c);
+  border: 2px solid #e6b64e;
+  border-radius: 8px;
+  font-size: clamp(27px, 8vw, 43px);
+  text-shadow: 0 2px 5px #000;
+}
+
 .symbol.win {
-  animation: goldWin 0.6s ease-in-out infinite alternate;
+  background: linear-gradient(#fff0a0, #c87912);
+  box-shadow: 0 0 15px #ffe36b;
 }
 
-@keyframes goldWin {
-  from { box-shadow: 0 0 5px #ffd700; }
-  to { box-shadow: 0 0 25px #fff3a0, 0 0 40px #ffae00; }
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
 }
 
-*{box-sizing:border-box}
-body{
-  margin:0;padding:12px;color:#ffe7a0;text-align:center;
-  font-family:Georgia,serif;
-  background:radial-gradient(ellipse at top,#174c83,#07152d 65%,#030914);
+button {
+  border: 2px solid #ffd36b;
+  border-radius: 12px;
+  padding: 12px 15px;
+  background: linear-gradient(#f4c34d, #9d5209);
+  color: #251300;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
 }
-.game{max-width:620px;margin:auto;border:4px solid #d99b32;
-  border-radius:20px;padding:12px;background:linear-gradient(#142d50,#07152b);
-  box-shadow:0 0 25px #d99b32}
-h1{font-size:clamp(30px,8vw,48px);margin:5px;color:#ffd66b;
-  text-shadow:2px 3px 4px #6d3000}
-.subtitle{color:#fff0bd;margin-bottom:12px}
-.info{display:flex;justify-content:space-around;gap:8px;flex-wrap:wrap}
-.panel{background:#101b32;border:2px solid #c58b2b;border-radius:12px;
-  padding:9px;min-width:105px;margin:4px}
-.panel b{display:block;color:#ffdc76;font-size:19px;margin-top:5px}
-.reels{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;
-  margin:14px 0;padding:7px;background:#a66a1d;border-radius:12px}
-.reel{display:grid;grid-template-rows:repeat(3,1fr);gap:5px}
-.symbol{height:clamp(65px,18vw,100px);display:flex;align-items:center;
-  justify-content:center;background:linear-gradient(145deg,#173b68,#07152c);
-  border:2px solid #e6b64e;border-radius:8px;
-  font-size:clamp(27px,8vw,43px);text-shadow:0 2px 5px #000}
-.symbol.win{background:linear-gradient(#fff0a0,#c87912);
-  box-shadow:0 0 15px #ffe36b}
-.controls{display:flex;justify-content:center;align-items:center;
-  flex-wrap:wrap;gap:8px;margin:12px 0}
-button{border:2px solid #ffd36b;border-radius:12px;padding:12px 15px;
-  background:linear-gradient(#f4c34d,#9d5209);color:#251300;
-  font-size:17px;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.5}
-#spin{font-size:23px;padding:17px 25px;background:linear-gradient(#7cff45,#168b19)}
-#message{min-height:44px;font-size:18px;color:#ffe58a;padding:8px}
-.small{font-size:12px;color:#d4c39d}
+
+button:disabled {
+  opacity: 0.5;
+}
+
+#spin {
+  font-size: 23px;
+  padding: 17px 25px;
+  background: linear-gradient(#7cff45, #168b19);
+}
+
+#message {
+  min-height: 44px;
+  font-size: 18px;
+  color: #ffe58a;
+  padding: 8px;
+}
+
+.small {
+  font-size: 12px;
+  color: #d4c39d;
+}
 </style>
 </head>
+
 <body>
+
 <div class="game">
+
   <h1>⚡ OLYMP ZEUS ⚡</h1>
-  <div class="subtitle">ЗОЛОТОЙ ОЛИМП · 50 ЛИНИЙ</div>
+
+  <div class="subtitle">
+    ЗОЛОТОЙ ОЛИМП · 50 ЛИНИЙ
+  </div>
 
   <div class="info">
-    <div class="panel">БАЛАНС<b id="balance">1000</b></div>
-    <div class="panel">СТАВКА<b id="bet">10</b></div>
-    <div class="panel">ЛИНИИ<b>50</b></div>
+
+    <div class="panel">
+      БАЛАНС
+      <b id="balance">1000</b>
+    </div>
+
+    <div class="panel">
+      СТАВКА
+      <b id="bet">10</b>
+    </div>
+
+    <div class="panel">
+      ЛИНИИ
+      <b>50</b>
+    </div>
+
   </div>
 
   <div class="reels" id="reels"></div>
@@ -118,62 +185,86 @@ button:disabled{opacity:.5}
 
   <div class="controls">
     <button id="auto">АВТОИГРА</button>
-    <button id="bonus">БОНУС: <span id="free">0</span></button>
+
+    <button id="bonus">
+      БОНУС:
+      <span id="free">0</span>
+    </button>
   </div>
 
-  <div id="message">Пусть Зевс принесёт удачу!</div>
-  <div class="small">Игра использует только виртуальные кредиты. Без денежных ставок.</div>
+  <div id="message">
+    Пусть Зевс принесёт удачу!
+  </div>
+
+  <div class="small">
+    Игра использует только виртуальные кредиты.
+    Без денежных ставок.
+  </div>
+
 </div>
 
 <script>
+
 const symbols = [
-  {icon:"⚡",name:"Молния",pay:8},
-  {icon:"👑",name:"Корона",pay:7},
-  {icon:"💎",name:"Алмаз",pay:6},
-  {icon:"🏛️",name:"Храм",pay:5},
-  {icon:"🔱",name:"Трезубец",pay:4},
-  {icon:"🛡️",name:"Шлем",pay:3},
-  {icon:"🍇",name:"Виноград",pay:2},
-  {icon:"🃏",name:"WILD",pay:0},
-  {icon:"⭐",name:"SCATTER",pay:0}
+  { icon: "⚡", name: "Молния", pay: 8 },
+  { icon: "👑", name: "Корона", pay: 7 },
+  { icon: "💎", name: "Алмаз", pay: 6 },
+  { icon: "🏛️", name: "Храм", pay: 5 },
+  { icon: "🔱", name: "Трезубец", pay: 4 },
+  { icon: "🛡️", name: "Шлем", pay: 3 },
+  { icon: "🍇", name: "Виноград", pay: 2 },
+  { icon: "🃏", name: "WILD", pay: 0 },
+  { icon: "⭐", name: "SCATTER", pay: 0 }
 ];
 
-let balance=1000, bet=10, freeSpins=0, busy=false, auto=false;
-let board=[];
-const $=id=>document.getElementById(id);
+let balance = 1000;
+let bet = 10;
+let freeSpins = 0;
+let busy = false;
+let auto = false;
 
-function update(){
-  $("balance").textContent=balance;
-  $("bet").textContent=bet;
-  $("free").textContent=freeSpins;
+let board = [];
+
+const $ = id => document.getElementById(id);
+
+function update() {
+  $("balance").textContent = balance;
+  $("bet").textContent = bet;
+  $("free").textContent = freeSpins;
 }
 
-function makeBoard(){
-  board=Array.from({length:5},()=>Array.from({length:3},()=>{
-    return Math.floor(Math.random()*symbols.length);
-  }));
+function makeBoard() {
+  board = Array.from(
+    { length: 5 },
+    () => Array.from(
+      { length: 3 },
+      () => Math.floor(Math.random() * symbols.length)
+    )
+  );
+
   draw();
 }
 
+function draw(winners = []) {
+  const root = $("reels");
 
-function draw(winners=[]){
-  const root=$("reels");
-  root.innerHTML="";
+  root.innerHTML = "";
 
-  // Теперь создаём именно 5 вертикальных барабанов
-  for(let c=0;c<5;c++){
-    const reel=document.createElement("div");
-    reel.className="reel";
+  for (let r = 0; r < 3; r++) {
+    const reel = document.createElement("div");
+    reel.className = "reel";
 
-    // В каждом барабане ровно 3 символа
-    for(let r=0;r<3;r++){
-      const cell=document.createElement("div");
+    for (let c = 0; c < 5; c++) {
+      const cell = document.createElement("div");
 
-      const position=r*5+c;
-      cell.className="symbol"+
-        (winners.includes(position)?" win":"");
+      cell.className =
+        "symbol" +
+        (winners.some(p => p.includes(r * 5 + c))
+          ? " win"
+          : "");
 
-      cell.textContent=symbols[board[c][r]].icon;
+      cell.textContent = symbols[board[c][r]].icon;
+
       reel.appendChild(cell);
     }
 
@@ -181,160 +272,184 @@ function draw(winners=[]){
   }
 }
 
+// Создаём 50 линий.
 
-// Создаём 50 разных линий через комбинации трёх рядов.
-const paylines=Array.from({length:50},(_,n)=>{
-  let x=n;
-  const line=[];
-  for(let c=0;c<5;c++){
-    line.push(x%3);
-    x=Math.floor(x/3);
-  }
-  return line;
-});
+const paylines = Array.from(
+  { length: 50 },
+  (_, n) => {
+    let x = n;
+    const line = [];
 
-function calculateWins(){
-  let total=0, winners=[];
-  for(const line of paylines){
-    const first=board[0][line[0]];
-    let target=first===7?-1:first;
-    let count=0, cells=[];
-    for(let c=0;c<5;c++){
-      const s=board[c][line[c]];
-      if(s===8)break;
-      if(target===-1 && s!==7)target=s;
-      if(s===7 || s===target){
-        count++;
-        cells.push(line[c]*5+c);
-      }else break;
+    for (let c = 0; c < 5; c++) {
+      line.push(x % 3);
+      x = Math.floor(x / 3);
     }
-    if(count>=3 && target>=0){
-      total+=bet*symbols[target].pay*(count===3?1:count===4?2:5);
+
+    return line;
+  }
+);
+
+function calculateWins() {
+  let total = 0;
+  let winners = [];
+
+  for (const line of paylines) {
+    const first = board[0][line[0]];
+
+    let target = first === 7 ? -1 : first;
+    let count = 0;
+    let cells = [];
+
+    for (let c = 0; c < 5; c++) {
+      const s = board[c][line[c]];
+
+      if (s === 8) break;
+
+      if (target === -1 && s !== 7) {
+        target = s;
+      }
+
+      if (s === 7 || s === target) {
+        count++;
+        cells.push(line[c] * 5 + c);
+      } else {
+        break;
+      }
+    }
+
+    if (count >= 3 && target >= 0) {
+      total +=
+        bet *
+        symbols[target].pay *
+        (count === 3 ? 1 : count === 4 ? 2 : 5);
+
       winners.push(cells);
     }
   }
-  return {total,winners};
+
+  return {
+    total,
+    winners
+  };
 }
 
+function spin() {
+  if (busy) return;
 
-function spin(){
-  if(busy)return;
+  if (freeSpins === 0 && balance < bet) {
+    $("message").textContent =
+      "Недостаточно виртуальных кредитов!";
 
-  if(freeSpins===0 && balance<bet){
-    $("message").textContent="Недостаточно виртуальных кредитов!";
     return;
   }
 
-  busy=true;
-  $("spin").disabled=true;
+  busy = true;
+  $("spin").disabled = true;
 
-  if(freeSpins>0) freeSpins--;
-  else balance-=bet;
+  if (freeSpins > 0) {
+    freeSpins--;
+  } else {
+    balance -= bet;
+  }
 
   update();
-  $("message").textContent="⚡ ЗЕВС ЗАПУСКАЕТ БАРАБАНЫ!";
-  
+
+  $("message").textContent =
+    "Барабаны вращаются...";
+
   makeBoard();
-  document.body.classList.add("spinning");
 
-  const reels=document.querySelectorAll(".reel");
-  reels.forEach(reel=>reel.classList.add("spinning"));
+  setTimeout(() => {
 
-  // Быстрая смена символов во время вращения
-  const animation=setInterval(()=>{
-    document.querySelectorAll(".reel .symbol").forEach(cell=>{
-      cell.textContent=symbols[Math.floor(Math.random()*symbols.length)].icon;
-    });
-  },80);
+    const scatters = board
+      .flat()
+      .filter(s => s === 8)
+      .length;
 
-  // Останавливаем барабаны по одному
-  setTimeout(()=>{
-    clearInterval(animation);
+    const result = calculateWins();
 
-    reels.forEach((reel,col)=>{
-      setTimeout(()=>{
-        const cells=reel.querySelectorAll(".symbol");
+    if (result.total > 0) {
+      balance += result.total;
 
-        for(let r=0;r<3;r++){
-          cells[r].textContent=symbols[board[col][r]].icon;
-        }
+      $("message").textContent =
+        "✨ Выигрыш: " +
+        result.total +
+        " кредитов!";
 
-        reel.classList.remove("spinning");
+      const cells = result.winners.flat();
 
-        // После остановки последнего барабана считаем результат
-        if(col===4){
-          document.body.classList.remove("spinning");
-
-          const scatters=board.flat().filter(s=>s===8).length;
-          const result=calculateWins();
-
-          
-            balance+=result.total;
-            $("message").textContent="✨ ЗЕВС ДАРУЕТ ВЫИГРЫШ: "+result.total+"!";
-            draw(result.winners.flat());
-          }else{
-            $("message").textContent="Попробуй ещё раз! Зевс ждёт тебя.";
-          }
-
-          if(scatters>=3){
-            freeSpins+=10;
-            $("message").textContent+=" ⭐ БОНУС! +10 бесплатных вращений!";
-          }
-
-      (spin,900);
-          }else{
-            auto=false;
-            $("auto").textContent="АВТОИГРА";
-          }
-        }
-      },col*250);
-    });
-  },1100);
-}
-
-
-  
-  if(result.total>0){
-      balance+=result.total;
-      $("message").textContent="✨ Выигрыш: "+result.total+" кредитов!";
-      const cells=result.winners.flat();
       draw(cells);
-    }else{
-      $("message").textContent="Попробуй ещё раз! Зевс ждёт тебя.";
+
+    } else {
+      $("message").textContent =
+        "Попробуй ещё раз! Зевс ждёт тебя.";
     }
 
-    if(scatters>=3){
-      freeSpins+=10;
-      $("message").textContent+=" ⭐ БОНУС! +10 бесплатных вращений!";
+    if (scatters >= 3) {
+      freeSpins += 10;
+
+      $("message").textContent +=
+        " ⭐ БОНУС! +10 бесплатных вращений!";
     }
+
     update();
-    busy=false;
-    $("spin").disabled=false;
-    if(auto && (freeSpins>0 || balance>=bet)){
-      setTimeout(spin,900);
-    }else{
-      auto=false;
-      $("auto").textContent="АВТОИГРА";
+
+    busy = false;
+    $("spin").disabled = false;
+
+    if (auto && (freeSpins > 0 || balance >= bet)) {
+      setTimeout(spin, 900);
+    } else {
+      auto = false;
+
+      $("auto").textContent =
+        "АВТОИГРА";
     }
-  },900);
+
+  }, 900);
 }
 
-$("spin").onclick=spin;
-$("minus").onclick=()=>{if(!busy)bet=Math.max(1,bet-5);update()};
-$("plus").onclick=()=>{if(!busy)bet=Math.min(100,bet+5);update()};
-$("auto").onclick=()=>{
-  auto=!auto;
-  $("auto").textContent=auto?"ОСТАНОВИТЬ":"АВТОИГРА";
-  if(auto&&!busy)spin();
+$("spin").onclick = spin;
+
+$("minus").onclick = () => {
+  if (!busy) {
+    bet = Math.max(1, bet - 5);
+  }
+
+  update();
 };
-$("bonus").onclick=()=>{
-  $("message").textContent=freeSpins>0?
-    "У тебя "+freeSpins+" бесплатных вращений! Нажми КРУТИТЬ.":
-    "Бонус активируется при выпадении 3 или более SCATTER.";
+
+$("plus").onclick = () => {
+  if (!busy) {
+    bet = Math.min(100, bet + 5);
+  }
+
+  update();
+};
+
+$("auto").onclick = () => {
+  auto = !auto;
+
+  $("auto").textContent =
+    auto ? "ОСТАНОВИТЬ" : "АВТОИГРА";
+
+  if (auto && !busy) {
+    spin();
+  }
+};
+
+$("bonus").onclick = () => {
+  $("message").textContent =
+    freeSpins > 0
+      ? "У тебя " + freeSpins +
+        " бесплатных вращений! Нажми КРУТИТЬ."
+      : "Бонус активируется при выпадении 3 или более SCATTER.";
 };
 
 makeBoard();
 update();
+
 </script>
+
 </body>
 </html>
